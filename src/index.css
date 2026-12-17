@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@import "./sunday.css";
+
+@theme static {
+  --color-forest: var(--menu-color-forest);
+  --color-gold: var(--menu-color-gold);
+  --color-ivory: var(--menu-color-ivory);
+  --color-charcoal: var(--menu-color-charcoal);
+  --color-header-inset: var(--menu-color-header-inset);
+  --color-gold-hover: var(--menu-color-gold-hover);
+  --color-surface: var(--menu-color-surface);
+  --color-outline: var(--menu-color-outline);
+  --color-border: var(--menu-color-border);
+  --color-body-muted: var(--menu-color-body-muted);
+  --color-forest-hover: var(--menu-color-forest-hover);
+  --color-secondary: var(--menu-color-secondary);
+  --color-note: var(--menu-color-note);
+  --color-divider: var(--menu-color-divider);
+  --color-input-border: var(--menu-color-input-border);
+  --color-gold-ink: var(--menu-color-gold-ink);
+  --color-muted: var(--menu-color-muted);
+  --color-whatsapp: var(--menu-color-whatsapp);
+  --color-whatsapp-hover: var(--menu-color-whatsapp-hover);
+  --color-photo-mat: var(--menu-color-photo-mat);
+  --color-forest-soft: var(--menu-color-forest-soft);
+  --color-offer-hover: var(--menu-color-offer-hover);
+  --color-forest-shade: var(--menu-color-forest-shade);
+  --color-placeholder: var(--menu-color-placeholder);
+  --color-body-ink: var(--menu-color-body-ink);
+
+  --font-display: var(--menu-font-display);
+  --font-sans: var(--menu-font-sans);
+  --font-arabic: var(--menu-font-arabic);
+}
+
+html {
+  --header-height: calc(3.125rem + 1px);
+  scroll-padding-top: var(--header-height);
+  scroll-padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-arabic);
+}
+
+.font-heading-en {
+  font-family: var(--font-display);
+}
+
+.font-heading-ar {
+  font-family: var(--font-arabic);
+}
+
+/* Subtle custom scrollbar for horizontal category strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (min-width: 640px) {
+  html {
+    --header-height: calc(4.375rem + 1px);
+    scroll-padding-bottom: 0;
+  }
+}
+
+.site-header > div {
+  height: calc(var(--header-height) - 1px);
+}
+
+.menu-controls {
+  top: var(--header-height);
+}
+
+/* Leave room for content when the on-screen keyboard or landscape viewport is short. */
+@media (max-height: 420px) {
+  .menu-controls {
+    position: static;
+  }
+}
