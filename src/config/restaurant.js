@@ -89,12 +89,12 @@ export const restaurantConfig = {
     }
   },
   "contact": {
-    "whatsappNumber": "",
-    "phoneNumber": "",
+    "whatsappNumber": "96181718414",
+    "phoneNumber": "96181718414",
     "instagramUrl": "",
     "googleMapsUrl": ""
   },
-  "isDemo": true,
+  "isDemo": false,
   "attribution": {
     "studioName": "Safhatech",
     "studioNameAr": "صفحتك"
