@@ -10,16 +10,16 @@ export function FeaturedSection({ popularItems, specialOfferItem, language, curr
     categoryId={dish.categoryId} dishName={dish.name[language]} fallbackLabel={t.emptyStates.imageUnavailable} className={className} />;
   return <section className="coffee-shell coffee-featured">
     {popularItems.length > 0 && <div className="coffee-popular">
-      <h2 className="coffee-section-heading">{t.sections.popularDishes}</h2>
-      <div className="coffee-popular-items">{popularItems.map(dish => {
+      <h2 className="coffee-section-heading coffee-squiggle">{t.sections.popularDishes}</h2>
+      <div className="coffee-popular-items">{popularItems.map((dish, index) => {
         const content = <>{photo(dish, 'coffee-popular-photo')}
           <span><strong>{dish.name[language]}</strong><bdi>{price(dish)}</bdi></span></>;
         return features.enableCustomization
-          ? <button type="button" key={dish.id} onClick={() => onSelectDish(dish)}>{content}</button>
-          : <div key={dish.id}>{content}</div>;
+          ? <button type="button" key={dish.id} className="sc-reveal" style={{ '--i': index }} onClick={() => onSelectDish(dish)}>{content}</button>
+          : <div key={dish.id} className="sc-reveal" style={{ '--i': index }}>{content}</div>;
       })}</div>
     </div>}
-    {item && <article className="coffee-offer">
+    {item && <article className="coffee-offer sc-reveal">
       <div className="coffee-offer-copy"><p>{t.sections.specialOfferBadge}</p>
         <h2>{item.name[language]}</h2><div>{item.description[language]}</div></div>
       <div className="coffee-offer-photo">{photo(item, 'h-full w-full object-cover')}</div>

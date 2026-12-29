@@ -18,7 +18,7 @@ export function Header({ restaurant, language, onLanguageChange, currency, onCur
           <option value="USD">USD</option><option value="LBP">LBP</option>
         </select>
         {features.enableCart && <button type="button" className="coffee-cta coffee-desktop-cart" onClick={onOpenCart}>
-          <ShoppingCart size={18} aria-hidden="true" />{t.nav.cart} ({cartCount})
+          <ShoppingCart size={18} aria-hidden="true" /><span>{t.nav.cart} (<span key={cartCount} className="coffee-count">{cartCount}</span>)</span>
         </button>}
         <details className="coffee-mobile-menu">
           <summary aria-label={t.nav.menu}><Menu aria-hidden="true" size={23} /></summary>

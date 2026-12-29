@@ -17,3 +17,7 @@ The demo has 20 bilingual menu items, USD and LBP prices, Beirut hours, Smart or
 Edit business settings in `src/config/`, products and copy in `src/data/`, logo and photos in `src/assets/images/`, and static metadata in `index.html` and `public/`. The [customization guide](CUSTOMIZATION_GUIDE.md) explains the fields and customer duplication steps.
 
 When approved to deploy, use this `Source-Code` directory as the Vite project root. Install with `npm ci`, build with `npm run build`, and serve `dist`. No environment variables, backend or route rewrites are required.
+
+## Design and motion
+
+The tagline rises one sentence at a time and the orange slice rolls into the hero. Products sit on a mint stage: `mix-blend-mode: multiply` turns the white photo backgrounds into the brand mint. Section titles get a hand-drawn orange squiggle, cards lift on hover with a spinning add button, popular items turn on hover, and the cart count bumps when it changes. Cards reveal in a stagger as you scroll (`src/hooks/useScrollReveal.js`). The styles are at the end of `src/sunday.css`. Everything is static when the visitor prefers reduced motion.

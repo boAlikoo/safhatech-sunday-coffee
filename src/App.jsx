@@ -29,6 +29,7 @@ import { WhatsAppOrderModal } from './components/WhatsAppOrderModal.jsx';
 import { RestaurantInfoSection } from './components/RestaurantInfoSection.jsx';
 import { MobileBottomNav } from './components/MobileBottomNav.jsx';
 import { Footer } from './components/Footer.jsx';
+import { useScrollReveal } from './hooks/useScrollReveal.js';
 
 const storageKeys = getStorageKeys(restaurantConfig.id);
 
@@ -300,6 +301,9 @@ export default function App() {
     setEditingCartEntry(null);
     setActiveDish(item);
   }
+
+  // Re-observe newly rendered products whenever the visible list changes.
+  useScrollReveal(`${language}|${selectedCategoryId}|${searchQuery}`);
 
   const showFeaturedSection =
     features.enablePopularAndOffers &&

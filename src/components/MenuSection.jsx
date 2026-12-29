@@ -45,9 +45,9 @@ export function MenuSection({
       id="menu-grid"
       className="coffee-shell py-4 sm:py-6 space-y-5 sm:space-y-7"
     >
-      <div className="border-b border-border pb-3">
+      <div className="pb-3 sc-reveal">
         <h2
-          className={`coffee-section-heading ${
+          className={`coffee-section-heading coffee-squiggle ${
             language === 'ar' ? 'font-heading-ar' : 'font-heading-en'
           }`}
         >
@@ -56,8 +56,8 @@ export function MenuSection({
       </div>
 
       <div className="coffee-products-grid">
-        {filteredItems.map((item) => (
-          <MenuItemCard key={item.id} {...{ item, language, currency, lbpRate, features, onSelectDish, onQuickAdd, t }} />
+        {filteredItems.map((item, index) => (
+          <MenuItemCard key={item.id} {...{ item, index, language, currency, lbpRate, features, onSelectDish, onQuickAdd, t }} />
         ))}
       </div>
     </section>
